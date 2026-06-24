@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GoldenUy — Презентация проекта</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --cream:#F7F1E6;
+    --cream-deep:#EFE6D4;
+    --ink:#211D17;
+    --ink-soft:#5A5347;
+    --terracotta:#C8763B;
+    --terracotta-deep:#A85A28;
+    --emerald:#2F6B4F;
+    --emerald-deep:#214E39;
+    --gold:#B8924A;
+    --paper:#FFFDF9;
+    --line:rgba(33,29,23,.14);
+    --line-strong:rgba(33,29,23,.28);
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    font-size:19px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+}
+
+h1,h2,h3{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    letter-spacing:-.01em;
+    color:var(--ink);
+}
+
+section{
+    padding:130px 9% 110px;
+    position:relative;
+}
+
+.section-inner{
+    max-width:1180px;
+    margin:0 auto;
+}
+
+/* ---------- Coordinate / eyebrow labels ---------- */
+.eyebrow{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    justify-content:center;
+    margin-bottom:22px;
+    font-family:'Inter',sans-serif;
+    font-size:14px;
+    font-weight:700;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--terracotta-deep);
+}
+
+.eyebrow .tick{
+    width:34px;
+    height:1px;
+    background:var(--terracotta-deep);
+    opacity:.55;
+}
+
+h2{
+    text-align:center;
+    margin-bottom:18px;
+    font-size:clamp(34px,4vw,50px);
+}
+
+.section-lede{
+    max-width:620px;
+    margin:0 auto 64px;
+    text-align:center;
+    font-size:19px;
+    color:var(--ink-soft);
+}
+
+/* ---------- Hero ---------- */
+.hero{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    background:var(--ink);
+    color:var(--paper);
+    position:relative;
+    overflow:hidden;
+    padding:60px 8%;
+}
+
+.hero::before{
+    /* blueprint grid */
+    content:"";
+    position:absolute;
+    inset:0;
+    background-image:
+        linear-gradient(rgba(247,241,230,.06) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(247,241,230,.06) 1px,transparent 1px);
+    background-size:64px 64px;
+    mask-image:radial-gradient(ellipse 80% 70% at 50% 40%,black 0%,transparent 75%);
+}
+
+.hero::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:
+        radial-gradient(ellipse 70% 60% at 50% 0%,rgba(200,118,59,.22),transparent 60%),
+        radial-gradient(ellipse 60% 50% at 100% 100%,rgba(47,107,79,.18),transparent 60%);
+}
+
+.hero-content{
+    position:relative;
+    z-index:2;
+    max-width:880px;
+}
+
+.plot-mark{
+    position:absolute;
+    z-index:2;
+    width:26px;
+    height:26px;
+    border:2px solid rgba(247,241,230,.35);
+}
+
+.plot-mark.tl{ top:40px; left:40px; border-right:none; border-bottom:none; }
+.plot-mark.tr{ top:40px; right:40px; border-left:none; border-bottom:none; }
+.plot-mark.bl{ bottom:40px; left:40px; border-right:none; border-top:none; }
+.plot-mark.br{ bottom:40px; right:40px; border-left:none; border-top:none; }
+
+.hero .eyebrow{
+    color:var(--gold);
+    justify-content:center;
+}
+.hero .eyebrow .tick{ background:var(--gold); }
+
+.hero h1{
+    font-size:clamp(58px,9vw,108px);
+    font-weight:700;
+    line-height:.98;
+    color:var(--paper);
+}
+
+.hero h1 span{
+    color:var(--terracotta);
+    font-style:italic;
+    font-weight:500;
+}
+
+.hero p{
+    margin:28px auto 0;
+    font-size:22px;
+    max-width:620px;
+    color:rgba(247,241,230,.78);
+}
+
+.hero-coords{
+    margin-top:50px;
+    display:flex;
+    gap:36px;
+    flex-wrap:wrap;
+    justify-content:center;
+    font-size:14px;
+    color:rgba(247,241,230,.55);
+    letter-spacing:.04em;
+}
+
+.hero-coords b{
+    color:var(--paper);
+    font-weight:700;
+    display:block;
+    font-size:17px;
+    margin-bottom:4px;
+    font-family:'Fraunces',serif;
+}
+
+.btn{
+    display:inline-block;
+    margin-top:44px;
+    padding:18px 42px;
+    background:var(--terracotta);
+    color:var(--ink);
+    text-decoration:none;
+    border-radius:6px;
+    font-weight:700;
+    font-size:17px;
+    letter-spacing:.01em;
+    transition:.25s ease;
+    box-shadow:0 0 0 1px rgba(0,0,0,0);
+}
+
+.btn:hover{
+    background:var(--gold);
+    transform:translateY(-2px);
+}
+
+/* ---------- Generic grid / card ---------- */
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:22px;
+}
+
+.card{
+    background:var(--paper);
+    border:1px solid var(--line);
+    padding:32px 30px;
+    border-radius:4px;
+    position:relative;
+    transition:.25s ease;
+}
+
+.card::before,
+.card::after{
+    content:"";
+    position:absolute;
+    width:9px;
+    height:9px;
+    border-top:1.5px solid var(--line-strong);
+    border-left:1.5px solid var(--line-strong);
+    top:-1px;
+    left:-1px;
+}
+
+.card::after{
+    top:auto;
+    left:auto;
+    bottom:-1px;
+    right:-1px;
+    border:none;
+    border-bottom:1.5px solid var(--line-strong);
+    border-right:1.5px solid var(--line-strong);
+}
+
+.card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 18px 34px -18px rgba(33,29,23,.22);
+}
+
+.card h3{
+    margin-bottom:12px;
+    font-size:21px;
+    font-weight:600;
+}
+
+.card p{
+    color:var(--ink-soft);
+    font-size:17px;
+}
+
+/* ---------- About ---------- */
+.about{
+    background:var(--paper);
+}
+
+.about-wrap{
+    max-width:880px;
+    margin:0 auto;
+    display:grid;
+    grid-template-columns:auto 1fr;
+    gap:40px;
+    align-items:flex-start;
+}
+
+.about-mark{
+    font-family:'Fraunces',serif;
+    font-size:104px;
+    line-height:1;
+    color:var(--terracotta);
+    font-weight:700;
+}
+
+.about-wrap p{
+    font-size:21px;
+    line-height:1.7;
+    padding-top:14px;
+}
+
+.about-wrap p b{
+    color:var(--terracotta-deep);
+    font-weight:700;
+}
+
+/* ---------- Problem / Solution ---------- */
+.problem{
+    background:var(--cream-deep);
+}
+
+.problem .card{
+    border-left:4px solid #C24B3C;
+}
+.problem .card h3{ color:#C24B3C; }
+
+.solution .card{
+    border-left:4px solid var(--emerald);
+}
+.solution .card h3{ color:var(--emerald-deep); }
+
+.split-divider{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:18px;
+    margin:0 auto 60px;
+    max-width:300px;
+}
+
+.split-divider span{
+    font-size:14px;
+    font-weight:700;
+    letter-spacing:.14em;
+    color:var(--ink-soft);
+}
+
+.split-divider .line{
+    flex:1;
+    height:1px;
+    background:var(--line-strong);
+}
+
+/* ---------- Feature lists (user / admin) ---------- */
+.feature-section{
+    background:var(--paper);
+}
+
+.feature-cols{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:50px;
+}
+
+@media(max-width:860px){
+    .feature-cols{ grid-template-columns:1fr; gap:40px; }
+}
+
+.feature-col h3{
+    font-size:24px;
+    margin-bottom:24px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.feature-col h3::before{
+    content:"";
+    width:10px;
+    height:10px;
+    border-radius:50%;
+}
+
+.feature-col.user h3::before{ background:var(--terracotta); }
+.feature-col.admin h3::before{ background:var(--emerald); }
+
+.feature-list{
+    list-style:none;
+    display:flex;
+    flex-direction:column;
+    gap:4px;
+}
+
+.feature-list li{
+    padding:16px 4px;
+    border-bottom:1px solid var(--line);
+    font-size:18px;
+    display:flex;
+    align-items:baseline;
+    gap:14px;
+}
+
+.feature-list li:last-child{ border-bottom:none; }
+
+.feature-list .num{
+    font-family:'Fraunces',serif;
+    font-size:14px;
+    color:var(--ink-soft);
+    font-weight:600;
+    min-width:24px;
+}
+
+/* ---------- Tech ---------- */
+.tech{
+    background:var(--ink);
+    color:var(--paper);
+}
+
+.tech h2{ color:var(--paper); }
+.tech .section-lede{ color:rgba(247,241,230,.6); }
+.tech .eyebrow{ color:var(--gold); }
+.tech .eyebrow .tick{ background:var(--gold); }
+
+.tech-grid{
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px;
+    justify-content:center;
+}
+
+.tech-pill{
+    padding:14px 26px;
+    border:1px solid rgba(247,241,230,.22);
+    border-radius:40px;
+    font-size:16px;
+    font-weight:600;
+    color:rgba(247,241,230,.9);
+    background:rgba(247,241,230,.04);
+    transition:.25s;
+}
+
+.tech-pill:hover{
+    border-color:var(--terracotta);
+    background:rgba(200,118,59,.12);
+    color:var(--paper);
+}
+
+/* ---------- Architecture diagram ---------- */
+.architecture{
+    background:var(--cream-deep);
+}
+
+.arch-diagram{
+    max-width:760px;
+    margin:0 auto;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+}
+
+.arch-block{
+    width:100%;
+    background:var(--paper);
+    border:1px solid var(--line-strong);
+    border-radius:4px;
+    padding:22px 30px;
+    text-align:center;
+    font-weight:600;
+    font-size:18px;
+    position:relative;
+}
+
+.arch-block small{
+    display:block;
+    font-weight:400;
+    color:var(--ink-soft);
+    font-size:14px;
+    margin-top:4px;
+    letter-spacing:.02em;
+}
+
+.arch-arrow{
+    height:38px;
+    width:1px;
+    background:var(--line-strong);
+    position:relative;
+}
+
+.arch-arrow::after{
+    content:"";
+    position:absolute;
+    bottom:-1px;
+    left:50%;
+    transform:translateX(-50%);
+    border:6px solid transparent;
+    border-top-color:var(--line-strong);
+}
+
+.arch-tables{
+    margin-top:38px;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:14px;
+    width:100%;
+}
+
+@media(max-width:700px){
+    .arch-tables{ grid-template-columns:repeat(2,1fr); }
+}
+
+.arch-table{
+    background:var(--paper);
+    border:1px dashed var(--line-strong);
+    padding:16px 10px;
+    text-align:center;
+    font-size:15px;
+    font-weight:600;
+    color:var(--ink-soft);
+    border-radius:4px;
+}
+
+/* ---------- Database ---------- */
+.database{
+    background:var(--paper);
+}
+
+/* ---------- Timeline ---------- */
+.timeline-section{
+    background:var(--ink);
+    color:var(--paper);
+}
+
+.timeline-section h2{ color:var(--paper); }
+.timeline-section .section-lede{ color:rgba(247,241,230,.6); }
+.timeline-section .eyebrow{ color:var(--gold); }
+.timeline-section .eyebrow .tick{ background:var(--gold); }
+
+.timeline{
+    max-width:760px;
+    margin:0 auto;
+    position:relative;
+    padding-left:50px;
+}
+
+.timeline::before{
+    content:"";
+    position:absolute;
+    left:13px;
+    top:8px;
+    bottom:8px;
+    width:1px;
+    background:rgba(247,241,230,.2);
+}
+
+.timeline-item{
+    position:relative;
+    padding:6px 0 38px;
+}
+
+.timeline-item:last-child{ padding-bottom:0; }
+
+.timeline-item::before{
+    content:attr(data-n);
+    position:absolute;
+    left:-50px;
+    top:0;
+    width:28px;
+    height:28px;
+    border-radius:50%;
+    background:var(--terracotta);
+    color:var(--ink);
+    font-family:'Fraunces',serif;
+    font-weight:700;
+    font-size:13px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.timeline-item h4{
+    font-family:'Fraunces',serif;
+    font-size:21px;
+    font-weight:600;
+    margin-bottom:6px;
+}
+
+.timeline-item p{
+    color:rgba(247,241,230,.6);
+    font-size:16px;
+}
+
+/* ---------- Future ---------- */
+.future{
+    background:var(--cream-deep);
+}
+
+/* ---------- Footer ---------- */
+.footer{
+    text-align:center;
+    padding:150px 8% 110px;
+    background:var(--ink);
+    color:var(--paper);
+    position:relative;
+    overflow:hidden;
+}
+
+.footer::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background-image:
+        linear-gradient(rgba(247,241,230,.05) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(247,241,230,.05) 1px,transparent 1px);
+    background-size:64px 64px;
+    mask-image:radial-gradient(ellipse 70% 70% at 50% 50%,black 0%,transparent 75%);
+}
+
+.footer-content{
+    position:relative;
+    z-index:2;
+    max-width:680px;
+    margin:0 auto;
+}
+
+.footer h2{
+    color:var(--paper);
+    font-size:clamp(36px,5vw,56px);
+}
+
+.footer h2 span{
+    color:var(--terracotta);
+    font-style:italic;
+    font-weight:500;
+}
+
+.footer p{
+    margin:24px auto 0;
+    font-size:19px;
+    color:rgba(247,241,230,.65);
+}
+
+.footer .btn{
+    margin-top:46px;
+}
+
+/* ---------- Responsive ---------- */
+@media(max-width:768px){
+
+section{
+    padding:90px 6% 80px;
+}
+
+.eyebrow{
+    margin-bottom:28px;
+}
+
+.hero h1{
+    font-size:54px;
+}
+
+.hero p{
+    font-size:19px;
+}
+
+h2{
+    font-size:30px;
+}
+
+.about-wrap{
+    grid-template-columns:1fr;
+}
+
+.about-mark{
+    font-size:64px;
+}
+
+.plot-mark{
+    width:18px;
+    height:18px;
+}
+
+.plot-mark.tl, .plot-mark.tr{ top:20px; }
+.plot-mark.bl, .plot-mark.br{ bottom:20px; }
+.plot-mark.tl, .plot-mark.bl{ left:20px; }
+.plot-mark.tr, .plot-mark.br{ right:20px; }
+
+}
+</style>
+</head>
+
+<body>
+
+<section class="hero">
+<div class="plot-mark tl"></div>
+<div class="plot-mark tr"></div>
+<div class="plot-mark bl"></div>
+<div class="plot-mark br"></div>
+
+<div class="hero-content">
+<div class="eyebrow"><span class="tick"></span>Платформа недвижимости · Узбекистан<span class="tick"></span></div>
+<h1>Golden<span>Uy</span></h1>
+<p>Один сайт, чтобы найти, сохранить и купить недвижимость по всему Узбекистану — без посредников и потерянного времени.</p>
+<a href="#about" class="btn">Смотреть проект</a>
+
+<div class="hero-coords">
+<div><b>4</b>таблицы базы данных</div>
+<div><b>8</b>этапов разработки</div>
+<div><b>2</b>роли — пользователь и админ</div>
+</div>
+</div>
+</section>
+
+<section id="about" class="about">
+<div class="section-inner">
+<div class="eyebrow"><span class="tick"></span>О проекте<span class="tick"></span></div>
+<h2>Что такое GoldenUy</h2>
+
+<div class="about-wrap">
+<div class="about-mark">G</div>
+<p>
+<b>GoldenUy</b> — современная веб-платформа для поиска, покупки и продажи недвижимости по всему Узбекистану. Пользователи могут просматривать объекты, сохранять их в избранное и добавлять в корзину. Администратор получает удобную панель управления объявлениями — от загрузки фотографий до полного контроля над базой объектов.
+</p>
+</div>
+</div>
+</section>
+
+<section class="problem">
+<div class="section-inner">
+<div class="eyebrow"><span class="tick"></span>Проблема<span class="tick"></span></div>
+<h2>Почему поиск недвижимости — это боль</h2>
+<p class="section-lede">Рынок недвижимости Узбекистана раздроблен между десятками площадок и посредников — а покупатель теряет деньги и время.</p>
+
+<div class="grid">
+
+<div class="card">
+<h3>💰 Высокие комиссии</h3>
+<p>Многие пользователи переплачивают посредникам за услуги, которые можно получить напрямую.</p>
+</div>
+
+<div class="card">
+<h3>⏳ Потеря времени</h3>
+<p>Поиск подходящего варианта недвижимости занимает недели вместо часов.</p>
+</div>
+
+<div class="card">
+<h3>📱 Разные площадки</h3>
+<p>Объявления размещены на десятках разных сайтов без единого стандарта.</p>
+</div>
+
+<div class="card">
+<h3>🔍 Сложность выбора</h3>
+<p>Без фильтров и удобного поиска трудно быстро найти то, что нужно.</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<section class="solution">
+<div class="section-inner">
+<div class="eyebrow"><span class="tick"></span>Решение<span class="tick"></span></div>
+<h2>Что предлагает GoldenUy</h2>
+<p class="section-lede">Все шаги — от поиска до покупки — собраны в одном месте, с прозрачной структурой и удобным управлением.</p>
+
+<div class="grid">
+
+<div class="card">
+<h3>🏠 Каталог объектов</h3>
+<p>Полный каталог недвижимости с фильтрами и подробным описанием.</p>
+</div>
+
+<div class="card">
+<h3>❤️ Избранное</h3>
+<p>Сохраняйте понравившиеся варианты и возвращайтесь к ним позже.</p>
+</div>
+
+<div class="card">
+<h3>🛒 Корзина</h3>
+<p>Собирайте объекты для сравнения перед принятием решения.</p>
+</div>
+
+<div class="card">
+<h3>👤 Аккаунт</h3>
+<p>Личный профиль с историей просмотров и сохранённых объектов.</p>
+</div>
+
+<div class="card">
+<h3>📸 Фото объектов</h3>
+<p>Подробные фотогалереи для каждого объявления.</p>
+</div>
+
+<div class="card">
+<h3>🛠 Админ-панель</h3>
+<p>Полный контроль над объявлениями — от создания до удаления.</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<section class="feature-section">
+<div class="section-inner">
+<div class="eyebrow"><span class="tick"></span>Возможности<span class="tick"></span></div>
+<h2>Функции платформы</h2>
+
+<div class="feature-cols">
+
+<div class="feature-col user">
+<h3>Пользователь</h3>
+<ul class="feature-list">
+<li><span class="num">01</span>Просмотр недвижимости</li>
+<li><span class="num">02</span>Поиск объектов</li>
+<li><span class="num">03</span>Фильтрация результатов</li>
+<li><span class="num">04</span>Регистрация в системе</li>
+<li><span class="num">05</span>Авторизация</li>
+<li><span class="num">06</span>Избранное</li>
+<li><span class="num">07</span>Корзина</li>
+</ul>
+</div>
+
+<div class="feature-col admin">
+<h3>Администратор</h3>
+<ul class="feature-list">
+<li><span class="num">01</span>Добавление недвижимости</li>
+<li><span class="num">02</span>Редактирование объявлений</li>
+<li><span class="num">03</span>Удаление объектов</li>
+<li><span class="num">04</span>Загрузка фотографий</li>
+</ul>
+</div>
+
+</div>
+</div>
+</section>
+
+<section class="tech">
+<div class="section-inner">
+<div class="eyebrow"><span class="tick"></span>Стек<span class="tick"></span></div>
+<h2>Используемые технологии</h2>
+<p class="section-lede">Надёжный и проверенный набор инструментов для быстрой разработки и стабильной работы.</p>
+
+<div class="tech-grid">
+<div class="tech-pill">HTML5</div>
+<div class="tech-pill">CSS3</div>
+<div class="tech-pill">JavaScript</div>
+<div class="tech-pill">Node.js</div>
+<div class="tech-pill">Express.js</div>
+<div class="tech-pill">PostgreSQL</div>
+<div class="tech-pill">Multer</div>
+<div class="tech-pill">GitHub</div>
+</div>
+</div>
+</section>
+
+<section class="architecture">
+<div class="section-inner">
+<div class="eyebrow"><span class="tick"></span>Архитектура<span class="tick"></span></div>
+<h2>Как устроена система</h2>
+
+<div class="arch-diagram">
+
+<div class="arch-block">Пользователь</div>
+<div class="arch-arrow"></div>
+<div class="arch-block">Frontend<small>HTML / CSS / JavaScript</small></div>
+<div class="arch-arrow"></div>
+<div class="arch-block">Backend<small>Node.js + Express.js</small></div>
+<div class="arch-arrow"></div>
+<div class="arch-block">PostgreSQL<small>База данных</small></div>
+
+<div class="arch-tables">
+<div class="arch-table">Недвижимость</div>
+<div class="arch-table">Пользователи</div>
+<div class="arch-table">Избранное</div>
+<div class="arch-table">Корзина</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<section class="database">
+<div class="section-inner">
+<div class="eyebrow"><span class="tick"></span>Данные<span class="tick"></span></div>
+<h2>Структура базы данных</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>👤 Users</h3>
+<p>Пользователи системы — данные для регистрации и авторизации.</p>
+</div>
+
+<div class="card">
+<h3>🏠 Properties</h3>
+<p>Объекты недвижимости — описание, цена, фотографии, статус.</p>
+</div>
+
+<div class="card">
+<h3>❤️ Favorites</h3>
+<p>Избранные объекты, сохранённые каждым пользователем.</p>
+</div>
+
+<div class="card">
+<h3>🛒 Cart</h3>
+<p>Объекты, добавленные в корзину для сравнения.</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<section class="timeline-section">
+<div class="section-inner">
+<div class="eyebrow"><span class="tick"></span>Процесс<span class="tick"></span></div>
+<h2>Этапы разработки</h2>
+
+<div class="timeline">
+
+<div class="timeline-item" data-n="1"><h4>Планирование проекта</h4><p>Определение требований и структуры будущей платформы.</p></div>
+<div class="timeline-item" data-n="2"><h4>Создание дизайна</h4><p>Прототипирование интерфейса для пользователя и админ-панели.</p></div>
+<div class="timeline-item" data-n="3"><h4>Разработка Frontend</h4><p>Вёрстка страниц на HTML, CSS и JavaScript.</p></div>
+<div class="timeline-item" data-n="4"><h4>Разработка Backend</h4><p>Серверная логика на Node.js и Express.js.</p></div>
+<div class="timeline-item" data-n="5"><h4>Создание базы данных</h4><p>Проектирование таблиц в PostgreSQL.</p></div>
+<div class="timeline-item" data-n="6"><h4>Интеграция системы</h4><p>Связка frontend, backend и базы данных в единый продукт.</p></div>
+<div class="timeline-item" data-n="7"><h4>Тестирование</h4><p>Проверка всех функций пользователя и администратора.</p></div>
+<div class="timeline-item" data-n="8"><h4>Деплой проекта</h4><p>Публикация готовой платформы.</p></div>
+
+</div>
+</div>
+</section>
+
+<section class="future">
+<div class="section-inner">
+<div class="eyebrow"><span class="tick"></span>Дальше<span class="tick"></span></div>
+<h2>Будущее развитие</h2>
+<p class="section-lede">GoldenUy — это только первая версия. Дальше платформу можно расширять новыми возможностями.</p>
+
+<div class="grid">
+
+<div class="card"><h3>🔎 Расширенный поиск</h3></div>
+<div class="card"><h3>📱 Мобильное приложение</h3></div>
+<div class="card"><h3>🤖 Telegram уведомления</h3></div>
+<div class="card"><h3>🌍 Лучшая национальная платформа</h3></div>
+
+</div>
+</div>
+</section>
+
+<section class="footer">
+<div class="footer-content">
+<h2>Спасибо за <span>внимание!</span></h2>
+<p>GoldenUy — современная платформа недвижимости, которая поможет пользователям быстро находить, покупать и продавать недвижимость по всему Узбекистану.</p>
+<a href="#" class="btn">GoldenUy</a>
+</div>
+</section>
+
+</body>
+</html>
